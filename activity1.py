@@ -1,50 +1,43 @@
-class Robot:
-    """
-    A class to represent a robot, demonstrating OOP principles.
-    """
-    # Class attribute (shared by all instances)
-    species = "android"
+class ExpressionSolver:
+    """A class to solve mathematical expressions using OOP."""
 
-    def __init__(self, name, model):
-        """
-        Constructor method to initialize object attributes.
-        """
-        # Instance attributes (unique to each object)
-        self.name = name
-        self.model = model
-        self._power_level = 100 # Encapsulated attribute (private-like)
+    def __init__(self, expression):
+        # Encapsulation: Storing the expression within the object
+        self.__expression = expression
+        self.__result = None
 
-    def introduce(self):
-        """
-        A method (behavior) for the robot to introduce itself.
-        """
-        print(f"Hello, my name is {self.name}.")
-        print(f"I am a {self.model} model {self.species}.")
-        print(f"My current power level is {self._power_level}%.")
+    def solve(self):
+        """Evaluates the expression and stores the result."""
+        try:
+            # Using eval() safely in a controlled method
+            self.__result = eval(self.__expression)
+        except SyntaxError:
+            self.__result = "Error: Invalid Syntax"
+        except ZeroDivisionError:
+            self.__result = "Error: Division by Zero"
+        except Exception as e:
+            self.__result = f"Error: {e}"
 
-    def charge(self, duration):
-        """
-        A method to modify an encapsulated attribute with validation.
-        """
-        self._power_level += duration * 10
-        if self._power_level > 100:
-            self._power_level = 100
-        print(f"{self.name} charged for {duration} hours. Power level: {self._power_level}%.")
+    def print_result(self):
+        """Prints the expression and its calculated result."""
+        print(f"Expression: {self.__expression}")
+        print(f"Result: {self.__result}")
+        print("-" * 20)
 
-    def __str__(self):
-        """
-        Polymorphism: Provides a string representation of the object.
-        """
-        return f"Robot Name: {self.name}, Model: {self.model}"
+# --- Main Execution ---
+if __name__ == "__main__":
+    # Example 1: Basic Math
+    exp1 = ExpressionSolver("10 + 5 * 2")
+    exp1.solve()
+    exp1.print_result()
 
-# Create instances (objects) of the Robot class
-robot1 = Robot("Robo-One", "RT-4000")
-robot2 = Robot("C-3PO", "Protocol Droid")
+    # Example 2: Complex Expression with Parentheses
+    exp2 = ExpressionSolver("(100 - 50) / 2 + 10**2")
+    exp2.solve()
+    exp2.print_result()
 
-# Call methods on the objects
-print(f"Robot 1 details: {robot1}")
-robot1.introduce()
-robot1.charge(2)
-
-print(f"\nRobot 2 details: {robot2}")
-robot2.introduce()
+    # Example 3: User Input Simulation
+    user_input = input("Enter an expression: ") # E.g., 5 * (6 + 2)
+    solver = ExpressionSolver(user_input)
+    solver.solve()
+    solver.print_result()
